@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -8,7 +8,12 @@ import SignUpModal from "@/components/SignUpModal";
 export default function Home() {
   const [isSignUpModalOpen, setIsSignUpModalOpen] = useState(false);
   const [currentOfferingIndex, setCurrentOfferingIndex] = useState(0);
-  const { scrollY } = useScroll();
+  const offeringsContainerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: offeringsContainerRef,
+    offset: ["start end", "end start"],
+    layoutEffect: false
+  });
 
   const offerings = [
     {
@@ -25,22 +30,29 @@ export default function Home() {
     }
   ];
 
-  // Handle scroll-based offering switching
+  // Create transforms for each offering based on scroll progress
+  const offering1Y = useTransform(scrollYProgress, [0, 0.33, 0.66, 1], [0, -100, -200, -300]);
+  const offering2Y = useTransform(scrollYProgress, [0, 0.33, 0.66, 1], [0, 0, -100, -200]);
+  const offering3Y = useTransform(scrollYProgress, [0, 0.33, 0.66, 1], [0, 0, 0, -100]);
+
+  const offering1Opacity = useTransform(scrollYProgress, [0, 0.2, 0.4], [1, 1, 0]);
+  const offering2Opacity = useTransform(scrollYProgress, [0.2, 0.4, 0.6, 0.8], [0, 1, 1, 0]);
+  const offering3Opacity = useTransform(scrollYProgress, [0.6, 0.8, 1], [0, 1, 1]);
+
+  // Update current index based on scroll progress
   useEffect(() => {
-    const unsubscribe = scrollY.on("change", (latest) => {
-      const windowHeight = window.innerHeight;
-      const offeringSectionStart = windowHeight; // After hero section
-      const offeringSectionEnd = windowHeight * 4; // 3 sections worth
-      
-      if (latest >= offeringSectionStart && latest <= offeringSectionEnd) {
-        const progress = (latest - offeringSectionStart) / (offeringSectionEnd - offeringSectionStart);
-        const newIndex = Math.min(Math.floor(progress * 3), 2);
-        setCurrentOfferingIndex(newIndex);
+    const unsubscribe = scrollYProgress.on("change", (progress) => {
+      if (progress < 0.33) {
+        setCurrentOfferingIndex(0);
+      } else if (progress < 0.66) {
+        setCurrentOfferingIndex(1);
+      } else {
+        setCurrentOfferingIndex(2);
       }
     });
 
     return () => unsubscribe();
-  }, [scrollY]);
+  }, [scrollYProgress]);
 
   return (
     <div className="min-h-screen">
@@ -110,9 +122,13 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* Offerings Sections - Three full-screen sections */}
-      {offerings.map((offering, index) => (
-        <section key={index} className="min-h-screen flex items-center justify-center px-6 relative">
+      {/* Offerings Section - Layered Scroll Hijacking */}
+      <div ref={offeringsContainerRef} className="h-[300vh] relative">
+        {/* First Offering */}
+        <motion.section 
+          style={{ y: offering1Y, opacity: offering1Opacity }}
+          className="sticky top-0 min-h-screen flex items-center justify-center px-6 z-30"
+        >
           <div className="max-w-4xl mx-auto text-center">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -122,27 +138,73 @@ export default function Home() {
               className="space-y-8"
             >
               <h2 className="text-4xl md:text-6xl font-light tracking-wide mb-8">
-                {offering.title}
+                {offerings[0].title}
               </h2>
               <p className="text-lg md:text-xl font-light leading-relaxed text-warm-white/80 max-w-3xl mx-auto">
-                {offering.description}
+                {offerings[0].description}
               </p>
             </motion.div>
-
-            {/* Progress Indicators */}
-            <div className="flex justify-center space-x-3 mt-16">
-              {offerings.map((_, i) => (
-                <div 
-                  key={i}
-                  className={`h-1 rounded-full transition-all duration-500 ${
-                    i === index ? 'bg-teal w-12' : 'bg-teal/20 w-6'
-                  }`}
-                />
-              ))}
-            </div>
           </div>
-        </section>
-      ))}
+        </motion.section>
+
+        {/* Second Offering */}
+        <motion.section 
+          style={{ y: offering2Y, opacity: offering2Opacity }}
+          className="sticky top-0 min-h-screen flex items-center justify-center px-6 z-20"
+        >
+          <div className="max-w-4xl mx-auto text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="space-y-8"
+            >
+              <h2 className="text-4xl md:text-6xl font-light tracking-wide mb-8">
+                {offerings[1].title}
+              </h2>
+              <p className="text-lg md:text-xl font-light leading-relaxed text-warm-white/80 max-w-3xl mx-auto">
+                {offerings[1].description}
+              </p>
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* Third Offering */}
+        <motion.section 
+          style={{ y: offering3Y, opacity: offering3Opacity }}
+          className="sticky top-0 min-h-screen flex items-center justify-center px-6 z-10"
+        >
+          <div className="max-w-4xl mx-auto text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="space-y-8"
+            >
+              <h2 className="text-4xl md:text-6xl font-light tracking-wide mb-8">
+                {offerings[2].title}
+              </h2>
+              <p className="text-lg md:text-xl font-light leading-relaxed text-warm-white/80 max-w-3xl mx-auto">
+                {offerings[2].description}
+              </p>
+            </motion.div>
+          </div>
+        </motion.section>
+
+        {/* Progress Indicators - Fixed Position */}
+        <div className="fixed bottom-8 left-1/2 transform -translate-x-1/2 flex justify-center space-x-3 z-50">
+          {offerings.map((_, i) => (
+            <div 
+              key={i}
+              className={`h-1 rounded-full transition-all duration-500 ${
+                i === currentOfferingIndex ? 'bg-teal w-12' : 'bg-teal/20 w-6'
+              }`}
+            />
+          ))}
+        </div>
+      </div>
 
       {/* Sign Up Section */}
       <section className="min-h-screen flex items-center justify-center px-6">
