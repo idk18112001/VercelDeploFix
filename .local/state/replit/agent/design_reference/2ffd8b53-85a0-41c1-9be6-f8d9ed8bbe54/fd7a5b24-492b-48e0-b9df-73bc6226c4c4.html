@@ -1,0 +1,1330 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LucidQuant - Crafted for the unconventional. Discover investment signals that traditional platforms overlook.">
+    <meta name="keywords" content="stock research, investment signals, alternative indicators, financial analysis, VIX, Baltic Dry Index">
+    <meta name="author" content="LucidQuant">
+    <meta property="og:title" content="LucidQuant - Crafted for the Unconventional">
+    <meta property="og:description" content="Discover investment signals that traditional platforms overlook">
+    <meta property="og:type" content="website">
+    <title>LucidQuant - Crafted for the Unconventional</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0A0F29',
+                        'warm-white': '#FAFAF0',
+                        teal: '#4BE4C2',
+                        'dark-blue': '#091D3B'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            background: #0A0F29;
+            color: #FAFAF0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0A0F29;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: rgba(75, 228, 194, 0.3);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(75, 228, 194, 0.5);
+        }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(9, 29, 59, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(75, 228, 194, 0.1);
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #FAFAF0 0%, #4BE4C2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Animations */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { text-shadow: 0 0 0px rgba(75, 228, 194, 0); }
+            50% { text-shadow: 0 0 20px rgba(75, 228, 194, 0.3); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        /* Page transitions */
+        .page {
+            display: none;
+            min-height: 100vh;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Chart styling */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(75, 228, 194, 0.1) 0%, rgba(9, 29, 59, 0.1) 100%);
+        }
+        
+        /* Loading spinner */
+        .spinner {
+            border: 2px solid rgba(75, 228, 194, 0.3);
+            border-top: 2px solid #4BE4C2;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- @COMPONENT: Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" onclick="showPage('home')" class="text-2xl font-light tracking-wider hover:text-teal transition-colors">
+                    LucidQuant
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" onclick="showPage('explore')" class="hover:text-teal transition-colors font-light">Explore</a>
+                    <a href="#" onclick="showPage('indicators')" class="hover:text-teal transition-colors font-light">Indicators</a>
+                    <a href="#" onclick="showPage('metrics')" class="hover:text-teal transition-colors font-light">Metrics</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-teal" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu md:hidden fixed inset-y-0 right-0 w-64 glass z-50">
+            <div class="p-6">
+                <button onclick="toggleMobileMenu()" class="absolute top-4 right-4 text-teal">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+                <div class="mt-12 space-y-6">
+                    <a href="#" onclick="showPage('explore'); toggleMobileMenu()" class="block text-lg hover:text-teal transition-colors">Explore</a>
+                    <a href="#" onclick="showPage('indicators'); toggleMobileMenu()" class="block text-lg hover:text-teal transition-colors">Indicators</a>
+                    <a href="#" onclick="showPage('metrics'); toggleMobileMenu()" class="block text-lg hover:text-teal transition-colors">Metrics</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- @COMPONENT: HomePage -->
+    <div id="homePage" class="page active">
+        <!-- Hero Section -->
+        <section class="min-h-screen flex flex-col items-center justify-center px-6 relative">
+            <!-- A minimalist financial dashboard background with subtle data visualization elements -->
+            <div class="absolute inset-0 opacity-10" style="background-image: url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080'); background-size: cover; background-position: center;"></div>
+            
+            <div class="text-center relative z-10 max-w-5xl">
+                <h1 class="text-6xl md:text-8xl lg:text-9xl font-extralight mb-8 tracking-wider fade-in-up gradient-text">
+                    Crafted for the
+                </h1>
+                <h2 class="text-6xl md:text-8xl lg:text-9xl font-light mb-12 tracking-wider fade-in-up" style="animation-delay: 0.2s;">
+                    Unconventional
+                </h2>
+                <p class="text-lg md:text-xl font-light text-warm-white/80 mb-16 max-w-3xl mx-auto fade-in-up" style="animation-delay: 0.4s;">
+                    Discover investment signals that traditional platforms overlook. 
+                    Alternative indicators reveal market opportunities before they become mainstream knowledge.
+                </p>
+                <button onclick="showPage('explore')" class="group text-2xl md:text-3xl font-light tracking-wide hover:text-teal transition-all duration-500 flex items-center mx-auto fade-in-up pulse-glow" style="animation-delay: 0.6s;">
+                    <span>Explore</span>
+                    <i class="fas fa-arrow-right ml-4 group-hover:translate-x-2 transition-transform duration-300"></i>
+                </button>
+            </div>
+            
+            <!-- Floating Elements -->
+            <div class="absolute top-20 right-20 opacity-20 float" style="animation-delay: 0s;">
+                <div class="w-24 h-24 border border-teal rounded-full"></div>
+            </div>
+            <div class="absolute bottom-32 left-16 opacity-20 float" style="animation-delay: 1s;">
+                <div class="w-16 h-16 border border-teal rounded-lg rotate-45"></div>
+            </div>
+        </section>
+
+        <!-- Offerings Section -->
+        <section class="min-h-screen flex items-center justify-center px-6 relative">
+            <div class="max-w-4xl mx-auto text-center">
+                <div id="offeringContent" class="space-y-8">
+                    <h2 class="text-4xl md:text-6xl font-light tracking-wide mb-8">
+                        Act before it's everywhere
+                    </h2>
+                    <p class="text-lg md:text-xl font-light leading-relaxed text-warm-white/80 max-w-3xl mx-auto">
+                        LucidQuant analyzes the data points everyone else overlooks. We find correlations in unexpected places and surface patterns before they become market consensus. Get early signals from sources others don't track.
+                    </p>
+                </div>
+
+                <!-- Progress Indicators -->
+                <div class="flex justify-center space-x-3 mt-16">
+                    <div class="h-1 bg-teal w-12 rounded-full"></div>
+                    <div class="h-1 bg-teal/20 w-6 rounded-full"></div>
+                    <div class="h-1 bg-teal/20 w-6 rounded-full"></div>
+                </div>
+
+                <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-teal/60 text-sm font-light float">
+                    Scroll to continue
+                </div>
+            </div>
+        </section>
+
+        <!-- Sign Up Section -->
+        <section class="min-h-screen flex items-center justify-center px-6">
+            <div class="text-center">
+                <h2 class="text-6xl md:text-8xl font-light mb-12 tracking-wider fade-in-up">
+                    Start Today
+                </h2>
+                <button onclick="openSignUpModal()" class="group text-2xl md:text-3xl font-light tracking-wide hover:text-teal transition-all duration-500 flex items-center mx-auto pulse-glow">
+                    <span>Sign Up</span>
+                    <i class="fas fa-arrow-right ml-4 group-hover:translate-x-2 transition-transform duration-300"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-16 px-6 border-t border-teal/10">
+            <div class="max-w-7xl mx-auto text-center">
+                <div class="text-2xl font-light mb-8 tracking-wider">LucidQuant</div>
+                <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-12 text-warm-white/60">
+                    <a href="#" class="hover:text-teal transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-teal transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-teal transition-colors">Contact</a>
+                </div>
+                <p class="text-warm-white/40 text-sm mt-8">© 2024 LucidQuant. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+    <!-- @END_COMPONENT: HomePage -->
+
+    <!-- @COMPONENT: ExplorePage -->
+    <div id="explorePage" class="page">
+        <div class="min-h-screen pt-20">
+            <!-- Logo -->
+            <div class="text-center py-8 fade-in-up">
+                <h1 class="text-3xl font-light tracking-wider">LucidQuant</h1>
+            </div>
+
+            <!-- Split View -->
+            <div class="flex flex-col md:flex-row h-[calc(100vh-200px)]">
+                <!-- Left Half - Indicators -->
+                <div onclick="showPage('indicators')" class="flex-1 cursor-pointer group relative overflow-hidden border-r border-teal/10 hover:bg-teal/5 transition-all duration-500">
+                    <div class="h-full flex items-center justify-center p-12 relative z-10">
+                        <div class="text-center">
+                            <div class="mb-6 text-teal text-6xl">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h2 class="text-4xl md:text-5xl font-light tracking-wide mb-4 group-hover:text-teal transition-colors duration-500">
+                                Indicators
+                            </h2>
+                            <p class="text-warm-white/60 font-light max-w-md">
+                                Unconventional signals that reveal market opportunities before they become mainstream
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Animated Background Pattern -->
+                    <div class="absolute top-10 right-10 opacity-10 float">
+                        <div class="w-32 h-32 border border-teal rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Right Half - Metrics -->
+                <div onclick="showPage('metrics')" class="flex-1 cursor-pointer group relative overflow-hidden hover:bg-teal/5 transition-all duration-500">
+                    <div class="h-full flex items-center justify-center p-12 relative z-10">
+                        <div class="text-center">
+                            <div class="mb-6 text-teal text-6xl">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h2 class="text-4xl md:text-5xl font-light tracking-wide mb-4 group-hover:text-teal transition-colors duration-500">
+                                Metrics
+                            </h2>
+                            <p class="text-warm-white/60 font-light max-w-md">
+                                Alternative data points that traditional analysis overlooks, giving you the edge
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Animated Background Pattern -->
+                    <div class="absolute bottom-10 left-10 opacity-10 float" style="animation-delay: 1.5s;">
+                        <div class="w-24 h-24 border border-teal rounded-lg rotate-45"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: ExplorePage -->
+
+    <!-- @COMPONENT: IndicatorsPage -->
+    <div id="indicatorsPage" class="page">
+        <div class="min-h-screen pt-24 px-6">
+            <div class="max-w-4xl mx-auto">
+                <!-- Header -->
+                <div class="mb-12 fade-in-up">
+                    <h1 class="text-5xl md:text-6xl font-light mb-4 tracking-wide">Indicators</h1>
+                    <p class="text-warm-white/60 text-lg font-light max-w-2xl">
+                        Unconventional signals that reveal market opportunities before they become mainstream knowledge.
+                    </p>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="relative mb-12 fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-teal"></i>
+                        <input
+                            type="text"
+                            placeholder="Search indicators..."
+                            id="indicatorSearch"
+                            onkeyup="filterIndicators()"
+                            class="w-full bg-transparent border border-teal/30 rounded-lg pl-12 pr-4 py-4 focus:border-teal focus:outline-none transition-colors duration-300 placeholder-warm-white/40 text-lg"
+                        />
+                    </div>
+                </div>
+
+                <!-- Indicators List -->
+                <div id="indicatorsList" class="space-y-4">
+                    <div class="indicator-item group cursor-pointer glass hover:bg-dark-blue/50 hover:border-teal/30 rounded-lg p-6 transition-all duration-300 fade-in-up" onclick="showIndicatorDetail('vix-fear')" style="animation-delay: 0.1s;" data-name="vix fear index" data-description="market volatility and fear sentiment analysis">
+                        <div class="flex items-center justify-between">
+                            <div class="flex-1">
+                                <h3 class="text-xl font-light mb-2 group-hover:text-teal transition-colors duration-300">
+                                    VIX Fear Index
+                                </h3>
+                                <p class="text-warm-white/60 text-sm font-light">
+                                    Market volatility and fear sentiment analysis
+                                </p>
+                            </div>
+                            <i class="fas fa-arrow-right text-teal opacity-60 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300 ml-6"></i>
+                        </div>
+                    </div>
+
+                    <div class="indicator-item group cursor-pointer glass hover:bg-dark-blue/50 hover:border-teal/30 rounded-lg p-6 transition-all duration-300 fade-in-up" onclick="showIndicatorDetail('insider-trading')" style="animation-delay: 0.2s;" data-name="insider trading patterns" data-description="corporate insider buying and selling activity">
+                        <div class="flex items-center justify-between">
+                            <div class="flex-1">
+                                <h3 class="text-xl font-light mb-2 group-hover:text-teal transition-colors duration-300">
+                                    Insider Trading Patterns
+                                </h3>
+                                <p class="text-warm-white/60 text-sm font-light">
+                                    Corporate insider buying and selling activity
+                                </p>
+                            </div>
+                            <i class="fas fa-arrow-right text-teal opacity-60 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300 ml-6"></i>
+                        </div>
+                    </div>
+
+                    <div class="indicator-item group cursor-pointer glass hover:bg-dark-blue/50 hover:border-teal/30 rounded-lg p-6 transition-all duration-300 fade-in-up" onclick="showIndicatorDetail('google-trends')" style="animation-delay: 0.3s;" data-name="google search trends" data-description="public interest and search volume for financial terms">
+                        <div class="flex items-center justify-between">
+                            <div class="flex-1">
+                                <h3 class="text-xl font-light mb-2 group-hover:text-teal transition-colors duration-300">
+                                    Google Search Trends
+                                </h3>
+                                <p class="text-warm-white/60 text-sm font-light">
+                                    Public interest and search volume for financial terms
+                                </p>
+                            </div>
+                            <i class="fas fa-arrow-right text-teal opacity-60 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300 ml-6"></i>
+                        </div>
+                    </div>
+
+                    <div class="indicator-item group cursor-pointer glass hover:bg-dark-blue/50 hover:border-teal/30 rounded-lg p-6 transition-all duration-300 fade-in-up" onclick="showIndicatorDetail('shipping-rates')" style="animation-delay: 0.4s;" data-name="baltic dry index" data-description="global shipping rates as economic indicator">
+                        <div class="flex items-center justify-between">
+                            <div class="flex-1">
+                                <h3 class="text-xl font-light mb-2 group-hover:text-teal transition-colors duration-300">
+                                    Baltic Dry Index
+                                </h3>
+                                <p class="text-warm-white/60 text-sm font-light">
+                                    Global shipping rates as economic indicator
+                                </p>
+                            </div>
+                            <i class="fas fa-arrow-right text-teal opacity-60 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300 ml-6"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- No Results -->
+                <div id="noResults" class="text-center py-16 hidden">
+                    <p class="text-warm-white/40 text-lg">
+                        No indicators found matching your search
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: IndicatorsPage -->
+
+    <!-- @COMPONENT: MetricsPage -->
+    <div id="metricsPage" class="page">
+        <div class="min-h-screen pt-24 px-6">
+            <div class="max-w-4xl mx-auto">
+                <!-- Header -->
+                <div class="mb-12 fade-in-up">
+                    <h1 class="text-5xl md:text-6xl font-light mb-4 tracking-wide">Metrics</h1>
+                    <p class="text-warm-white/60 text-lg font-light max-w-2xl">
+                        Alternative data points that traditional analysis overlooks, revealing hidden market dynamics.
+                    </p>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="relative mb-12 fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-teal"></i>
+                        <input
+                            type="text"
+                            placeholder="Search metrics..."
+                            id="metricSearch"
+                            onkeyup="filterMetrics()"
+                            class="w-full bg-transparent border border-teal/30 rounded-lg pl-12 pr-4 py-4 focus:border-teal focus:outline-none transition-colors duration-300 placeholder-warm-white/40 text-lg"
+                        />
+                    </div>
+                </div>
+
+                <!-- Metrics List -->
+                <div id="metricsList" class="space-y-4">
+                    <div class="metric-item group cursor-pointer glass hover:bg-dark-blue/50 hover:border-teal/30 rounded-lg p-6 transition-all duration-300 fade-in-up" onclick="showMetricDetail('underwear-index')" style="animation-delay: 0.1s;" data-name="men's underwear index" data-description="economic health indicator based on underwear sales patterns">
+                        <div class="flex items-center justify-between">
+                            <div class="flex-1">
+                                <h3 class="text-xl font-light mb-2 group-hover:text-teal transition-colors duration-300">
+                                    Men's Underwear Index
+                                </h3>
+                                <p class="text-warm-white/60 text-sm font-light">
+                                    Economic health indicator based on underwear sales patterns
+                                </p>
+                            </div>
+                            <i class="fas fa-arrow-right text-teal opacity-60 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300 ml-6"></i>
+                        </div>
+                    </div>
+
+                    <div class="metric-item group cursor-pointer glass hover:bg-dark-blue/50 hover:border-teal/30 rounded-lg p-6 transition-all duration-300 fade-in-up" onclick="showMetricDetail('skyscraper-index')" style="animation-delay: 0.2s;" data-name="skyscraper index" data-description="economic bubble indicator through tallest building construction">
+                        <div class="flex items-center justify-between">
+                            <div class="flex-1">
+                                <h3 class="text-xl font-light mb-2 group-hover:text-teal transition-colors duration-300">
+                                    Skyscraper Index
+                                </h3>
+                                <p class="text-warm-white/60 text-sm font-light">
+                                    Economic bubble indicator through tallest building construction
+                                </p>
+                            </div>
+                            <i class="fas fa-arrow-right text-teal opacity-60 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300 ml-6"></i>
+                        </div>
+                    </div>
+
+                    <div class="metric-item group cursor-pointer glass hover:bg-dark-blue/50 hover:border-teal/30 rounded-lg p-6 transition-all duration-300 fade-in-up" onclick="showMetricDetail('lipstick-effect')" style="animation-delay: 0.3s;" data-name="lipstick effect metric" data-description="economic downturn indicator via small luxury goods sales">
+                        <div class="flex items-center justify-between">
+                            <div class="flex-1">
+                                <h3 class="text-xl font-light mb-2 group-hover:text-teal transition-colors duration-300">
+                                    Lipstick Effect Metric
+                                </h3>
+                                <p class="text-warm-white/60 text-sm font-light">
+                                    Economic downturn indicator via small luxury goods sales
+                                </p>
+                            </div>
+                            <i class="fas fa-arrow-right text-teal opacity-60 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300 ml-6"></i>
+                        </div>
+                    </div>
+
+                    <div class="metric-item group cursor-pointer glass hover:bg-dark-blue/50 hover:border-teal/30 rounded-lg p-6 transition-all duration-300 fade-in-up" onclick="showMetricDetail('big-mac-index')" style="animation-delay: 0.4s;" data-name="big mac currency index" data-description="purchasing power parity through mcdonald's pricing">
+                        <div class="flex items-center justify-between">
+                            <div class="flex-1">
+                                <h3 class="text-xl font-light mb-2 group-hover:text-teal transition-colors duration-300">
+                                    Big Mac Currency Index
+                                </h3>
+                                <p class="text-warm-white/60 text-sm font-light">
+                                    Purchasing power parity through McDonald's pricing
+                                </p>
+                            </div>
+                            <i class="fas fa-arrow-right text-teal opacity-60 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300 ml-6"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- No Results -->
+                <div id="noMetricResults" class="text-center py-16 hidden">
+                    <p class="text-warm-white/40 text-lg">
+                        No metrics found matching your search
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: MetricsPage -->
+
+    <!-- @COMPONENT: IndicatorDetailPage -->
+    <div id="indicatorDetailPage" class="page">
+        <div class="min-h-screen pt-24 px-6">
+            <div class="max-w-6xl mx-auto">
+                <!-- Header -->
+                <div class="mb-8 fade-in-up">
+                    <button onclick="showPage('indicators')" class="flex items-center text-teal hover:text-warm-white transition-colors duration-300 mb-6">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Back to Indicators
+                    </button>
+                    
+                    <h1 id="indicatorDetailTitle" class="text-4xl md:text-5xl font-light mb-4 tracking-wide">
+                        VIX Fear Index
+                    </h1>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Left Column -->
+                    <div class="space-y-8">
+                        <!-- Definition -->
+                        <div class="glass rounded-lg p-6 fade-in-up" style="animation-delay: 0.2s;">
+                            <h2 class="text-xl font-light mb-4 text-teal">Definition</h2>
+                            <p id="indicatorDefinition" class="text-warm-white/80 font-light leading-relaxed">
+                                The VIX, or Volatility Index, measures the market's expectation of 30-day volatility. Often called the "fear gauge," it spikes during market uncertainty and drops during calm periods.
+                            </p>
+                        </div>
+
+                        <!-- Trend Explanation -->
+                        <div class="glass rounded-lg p-6 fade-in-up" style="animation-delay: 0.4s;">
+                            <div class="flex items-center mb-4">
+                                <h2 class="text-xl font-light text-teal mr-3">Current Trend</h2>
+                                <i id="indicatorTrendIcon" class="fas fa-arrow-down text-red-400 text-xl"></i>
+                            </div>
+                            <p id="indicatorExplanation" class="text-warm-white/80 font-light leading-relaxed">
+                                Currently showing decreased volatility expectations, suggesting market complacency. Historically, extremely low VIX readings can precede sudden market corrections.
+                            </p>
+                        </div>
+
+                        <!-- Investment Implications -->
+                        <div class="glass rounded-lg p-6 fade-in-up" style="animation-delay: 0.6s;">
+                            <h2 class="text-xl font-light mb-4 text-teal">Investment Implications</h2>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <h3 class="text-lg font-light mb-3 text-green-400 flex items-center">
+                                        <i class="fas fa-arrow-up mr-2"></i>
+                                        Bullish
+                                    </h3>
+                                    <ul id="bullishStocks" class="space-y-2">
+                                        <li class="text-warm-white/60 text-sm font-light">• Technology stocks</li>
+                                        <li class="text-warm-white/60 text-sm font-light">• Growth companies</li>
+                                        <li class="text-warm-white/60 text-sm font-light">• High-beta stocks</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <h3 class="text-lg font-light mb-3 text-red-400 flex items-center">
+                                        <i class="fas fa-arrow-down mr-2"></i>
+                                        Bearish
+                                    </h3>
+                                    <ul id="bearishStocks" class="space-y-2">
+                                        <li class="text-warm-white/60 text-sm font-light">• Defensive stocks</li>
+                                        <li class="text-warm-white/60 text-sm font-light">• Utilities</li>
+                                        <li class="text-warm-white/60 text-sm font-light">• Consumer staples</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 pt-6 border-t border-teal/10">
+                                <h3 class="text-lg font-light mb-3 text-teal">Reasoning</h3>
+                                <p id="indicatorReasoning" class="text-warm-white/60 text-sm font-light leading-relaxed">
+                                    Low volatility periods typically favor risk-on assets and growth stocks, while defensive plays become less attractive.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="space-y-8">
+                        <!-- Chart -->
+                        <div class="glass rounded-lg p-6 fade-in-up" style="animation-delay: 0.3s;">
+                            <div class="flex justify-between items-center mb-6">
+                                <h2 class="text-xl font-light text-teal">Live Trend Data</h2>
+                                <div class="flex space-x-2">
+                                    <button onclick="setChartPeriod('1M')" class="chart-period-btn px-3 py-1 text-sm rounded transition-colors duration-300 text-warm-white/60 hover:text-teal">1M</button>
+                                    <button onclick="setChartPeriod('3M')" class="chart-period-btn px-3 py-1 text-sm rounded transition-colors duration-300 text-warm-white/60 hover:text-teal">3M</button>
+                                    <button onclick="setChartPeriod('6M')" class="chart-period-btn px-3 py-1 text-sm rounded transition-colors duration-300 bg-teal/20 text-teal border border-teal/50">6M</button>
+                                    <button onclick="setChartPeriod('1Y')" class="chart-period-btn px-3 py-1 text-sm rounded transition-colors duration-300 text-warm-white/60 hover:text-teal">1Y</button>
+                                    <button onclick="setChartPeriod('2Y')" class="chart-period-btn px-3 py-1 text-sm rounded transition-colors duration-300 text-warm-white/60 hover:text-teal">2Y</button>
+                                </div>
+                            </div>
+                            <!-- @FUNCTIONALITY: This chart should implement real-time financial data visualization using Chart.js or similar -->
+                            <div class="chart-container rounded-lg">
+                                <canvas id="indicatorChart" class="w-full h-full"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Stock Search -->
+                        <div class="glass rounded-lg p-6 fade-in-up" style="animation-delay: 0.5s;">
+                            <h2 class="text-xl font-light mb-4 text-teal">Analyze Stock</h2>
+                            <p class="text-warm-white/60 text-sm font-light mb-6">
+                                Search for a stock to see how it correlates with this indicator
+                            </p>
+                            
+                            <form onsubmit="analyzeStock(event)" class="space-y-4">
+                                <div class="relative">
+                                    <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-teal"></i>
+                                    <input
+                                        type="text"
+                                        placeholder="Enter stock symbol (e.g., AAPL)"
+                                        id="stockSymbol"
+                                        class="w-full bg-transparent border border-teal/30 rounded-lg pl-12 pr-4 py-3 focus:border-teal focus:outline-none transition-colors duration-300 placeholder-warm-white/40"
+                                    />
+                                </div>
+                                <button
+                                    type="submit"
+                                    class="w-full bg-teal/10 hover:bg-teal/20 border border-teal/50 hover:border-teal text-teal rounded-lg py-3 transition-all duration-300 font-light"
+                                >
+                                    <span id="analyzeButtonText">Analyze Stock</span>
+                                </button>
+                            </form>
+
+                            <!-- Stock Analysis Result -->
+                            <div id="stockAnalysisResult" class="mt-6 hidden">
+                                <!-- Results will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: IndicatorDetailPage -->
+
+    <!-- @COMPONENT: MetricDetailPage -->
+    <div id="metricDetailPage" class="page">
+        <div class="min-h-screen pt-24 px-6">
+            <div class="max-w-6xl mx-auto">
+                <!-- Header -->
+                <div class="mb-8 fade-in-up">
+                    <button onclick="showPage('metrics')" class="flex items-center text-teal hover:text-warm-white transition-colors duration-300 mb-6">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Back to Metrics
+                    </button>
+                    
+                    <h1 id="metricDetailTitle" class="text-4xl md:text-5xl font-light mb-4 tracking-wide">
+                        Men's Underwear Index
+                    </h1>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Left Column -->
+                    <div class="space-y-8">
+                        <!-- Definition -->
+                        <div class="glass rounded-lg p-6 fade-in-up" style="animation-delay: 0.2s;">
+                            <h2 class="text-xl font-light mb-4 text-teal">Definition</h2>
+                            <p id="metricDefinition" class="text-warm-white/80 font-light leading-relaxed">
+                                The Men's Underwear Index tracks underwear sales as an economic indicator. The theory suggests that underwear purchases are delayed during economic hardship since they're not visible to others.
+                            </p>
+                        </div>
+
+                        <!-- Trend Explanation -->
+                        <div class="glass rounded-lg p-6 fade-in-up" style="animation-delay: 0.4s;">
+                            <div class="flex items-center mb-4">
+                                <h2 class="text-xl font-light text-teal mr-3">Current Trend</h2>
+                                <i id="metricTrendIcon" class="fas fa-arrow-up text-green-400 text-xl"></i>
+                            </div>
+                            <p id="metricExplanation" class="text-warm-white/80 font-light leading-relaxed">
+                                Recent uptick in sales suggests improving consumer confidence and discretionary spending. When people feel financially secure, they replace basic necessities.
+                            </p>
+                        </div>
+
+                        <!-- Investment Implications -->
+                        <div class="glass rounded-lg p-6 fade-in-up" style="animation-delay: 0.6s;">
+                            <h2 class="text-xl font-light mb-4 text-teal">Investment Implications</h2>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <h3 class="text-lg font-light mb-3 text-green-400 flex items-center">
+                                        <i class="fas fa-arrow-up mr-2"></i>
+                                        Bullish
+                                    </h3>
+                                    <ul id="metricBullishStocks" class="space-y-2">
+                                        <li class="text-warm-white/60 text-sm font-light">• Consumer discretionary</li>
+                                        <li class="text-warm-white/60 text-sm font-light">• Retail chains</li>
+                                        <li class="text-warm-white/60 text-sm font-light">• Apparel manufacturers</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <h3 class="text-lg font-light mb-3 text-red-400 flex items-center">
+                                        <i class="fas fa-arrow-down mr-2"></i>
+                                        Bearish
+                                    </h3>
+                                    <ul id="metricBearishStocks" class="space-y-2">
+                                        <li class="text-warm-white/60 text-sm font-light">• Discount retailers</li>
+                                        <li class="text-warm-white/60 text-sm font-light">• Dollar stores</li>
+                                        <li class="text-warm-white/60 text-sm font-light">• Thrift chains</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 pt-6 border-t border-teal/10">
+                                <h3 class="text-lg font-light mb-3 text-teal">Reasoning</h3>
+                                <p id="metricReasoning" class="text-warm-white/60 text-sm font-light leading-relaxed">
+                                    Rising underwear sales historically correlate with broader consumer spending increases, benefiting discretionary retail while reducing demand for value alternatives.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="space-y-8">
+                        <!-- Chart -->
+                        <div class="glass rounded-lg p-6 fade-in-up" style="animation-delay: 0.3s;">
+                            <div class="flex justify-between items-center mb-6">
+                                <h2 class="text-xl font-light text-teal">Live Trend Data</h2>
+                                <div class="flex space-x-2">
+                                    <button onclick="setMetricChartPeriod('1M')" class="metric-chart-period-btn px-3 py-1 text-sm rounded transition-colors duration-300 text-warm-white/60 hover:text-teal">1M</button>
+                                    <button onclick="setMetricChartPeriod('3M')" class="metric-chart-period-btn px-3 py-1 text-sm rounded transition-colors duration-300 text-warm-white/60 hover:text-teal">3M</button>
+                                    <button onclick="setMetricChartPeriod('6M')" class="metric-chart-period-btn px-3 py-1 text-sm rounded transition-colors duration-300 bg-teal/20 text-teal border border-teal/50">6M</button>
+                                    <button onclick="setMetricChartPeriod('1Y')" class="metric-chart-period-btn px-3 py-1 text-sm rounded transition-colors duration-300 text-warm-white/60 hover:text-teal">1Y</button>
+                                    <button onclick="setMetricChartPeriod('2Y')" class="metric-chart-period-btn px-3 py-1 text-sm rounded transition-colors duration-300 text-warm-white/60 hover:text-teal">2Y</button>
+                                </div>
+                            </div>
+                            <!-- @FUNCTIONALITY: This chart should implement real-time metric data visualization using Chart.js or similar -->
+                            <div class="chart-container rounded-lg">
+                                <canvas id="metricChart" class="w-full h-full"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Stock Search -->
+                        <div class="glass rounded-lg p-6 fade-in-up" style="animation-delay: 0.5s;">
+                            <h2 class="text-xl font-light mb-4 text-teal">Analyze Stock</h2>
+                            <p class="text-warm-white/60 text-sm font-light mb-6">
+                                Search for a stock to see how it correlates with this metric
+                            </p>
+                            
+                            <form onsubmit="analyzeMetricStock(event)" class="space-y-4">
+                                <div class="relative">
+                                    <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-teal"></i>
+                                    <input
+                                        type="text"
+                                        placeholder="Enter stock symbol (e.g., AAPL)"
+                                        id="metricStockSymbol"
+                                        class="w-full bg-transparent border border-teal/30 rounded-lg pl-12 pr-4 py-3 focus:border-teal focus:outline-none transition-colors duration-300 placeholder-warm-white/40"
+                                    />
+                                </div>
+                                <button
+                                    type="submit"
+                                    class="w-full bg-teal/10 hover:bg-teal/20 border border-teal/50 hover:border-teal text-teal rounded-lg py-3 transition-all duration-300 font-light"
+                                >
+                                    <span id="metricAnalyzeButtonText">Analyze Stock</span>
+                                </button>
+                            </form>
+
+                            <!-- Stock Analysis Result -->
+                            <div id="metricStockAnalysisResult" class="mt-6 hidden">
+                                <!-- Results will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: MetricDetailPage -->
+
+    <!-- @COMPONENT: SignUpModal -->
+    <div id="signUpModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-6">
+        <div class="glass rounded-lg max-w-md w-full p-8 relative">
+            <button onclick="closeSignUpModal()" class="absolute top-4 right-4 text-warm-white/60 hover:text-teal transition-colors">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            
+            <h2 class="text-2xl font-light mb-6 tracking-wide">Sign Up</h2>
+            
+            <form onsubmit="handleSignUp(event)" class="space-y-6">
+                <div>
+                    <input
+                        type="email"
+                        placeholder="Email address"
+                        required
+                        class="w-full bg-transparent border border-teal/30 rounded-lg px-4 py-3 focus:border-teal focus:outline-none transition-colors duration-300 placeholder-warm-white/40"
+                    />
+                </div>
+                <div>
+                    <input
+                        type="password"
+                        placeholder="Password"
+                        required
+                        class="w-full bg-transparent border border-teal/30 rounded-lg px-4 py-3 focus:border-teal focus:outline-none transition-colors duration-300 placeholder-warm-white/40"
+                    />
+                </div>
+                <button
+                    type="submit"
+                    class="w-full bg-teal/10 hover:bg-teal/20 border border-teal/50 hover:border-teal text-teal rounded-lg py-3 transition-all duration-300 font-light"
+                >
+                    Create Account
+                </button>
+            </form>
+            
+            <p class="text-warm-white/60 text-sm mt-6 text-center">
+                Already have an account? 
+                <a href="#" class="text-teal hover:underline">Sign in</a>
+            </p>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: SignUpModal -->
+
+    <script>
+        // Global state
+        let currentPage = 'home';
+        let currentOfferingIndex = 0;
+        let isLoading = false;
+        
+        const offerings = [
+            {
+                title: "Act before it's everywhere",
+                description: "LucidQuant analyzes the data points everyone else overlooks. We find correlations in unexpected places and surface patterns before they become market consensus. Get early signals from sources others don't track."
+            },
+            {
+                title: "Go beyond the usual checks",
+                description: "While others focus on earnings and price charts, we explore alternative indicators that might tell a different story. Discover unconventional metrics that could reveal new investment angles you hadn't considered."
+            },
+            {
+                title: "Take the boldest risk reason allows",
+                description: "Smart risk isn't about gambling—it's about having better information. LucidQuant gives you the conviction to act on opportunities that appear risky to others. Make calculated moves with uncommon insight."
+            }
+        ];
+
+        // Page navigation
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageName + 'Page');
+            if (targetPage) {
+                setTimeout(() => {
+                    targetPage.classList.add('active');
+                }, 100);
+            }
+            
+            currentPage = pageName;
+            
+            // Close mobile menu if open
+            closeMobileMenu();
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Mobile menu functions
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('open');
+        }
+        
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.remove('open');
+        }
+
+        // Sign up modal functions
+        function openSignUpModal() {
+            document.getElementById('signUpModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeSignUpModal() {
+            document.getElementById('signUpModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        function handleSignUp(event) {
+            event.preventDefault();
+            // TODO: Implement sign up logic
+            alert('Sign up functionality would be implemented here');
+            closeSignUpModal();
+        }
+
+        // Search functions
+        function filterIndicators() {
+            const searchTerm = document.getElementById('indicatorSearch').value.toLowerCase();
+            const indicators = document.querySelectorAll('.indicator-item');
+            let visibleCount = 0;
+            
+            indicators.forEach(indicator => {
+                const name = indicator.getAttribute('data-name');
+                const description = indicator.getAttribute('data-description');
+                const isMatch = name.includes(searchTerm) || description.includes(searchTerm);
+                
+                if (isMatch) {
+                    indicator.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    indicator.style.display = 'none';
+                }
+            });
+            
+            document.getElementById('noResults').classList.toggle('hidden', visibleCount > 0);
+        }
+        
+        function filterMetrics() {
+            const searchTerm = document.getElementById('metricSearch').value.toLowerCase();
+            const metrics = document.querySelectorAll('.metric-item');
+            let visibleCount = 0;
+            
+            metrics.forEach(metric => {
+                const name = metric.getAttribute('data-name');
+                const description = metric.getAttribute('data-description');
+                const isMatch = name.includes(searchTerm) || description.includes(searchTerm);
+                
+                if (isMatch) {
+                    metric.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    metric.style.display = 'none';
+                }
+            });
+            
+            document.getElementById('noMetricResults').classList.toggle('hidden', visibleCount > 0);
+        }
+
+        // Detail page functions
+        function showIndicatorDetail(indicatorId) {
+            // TODO: Load specific indicator data based on ID
+            showPage('indicatorDetail');
+            
+            // For demo purposes, using VIX data
+            const indicatorData = {
+                'vix-fear': {
+                    name: 'VIX Fear Index',
+                    definition: 'The VIX, or Volatility Index, measures the market\'s expectation of 30-day volatility. Often called the "fear gauge," it spikes during market uncertainty and drops during calm periods.',
+                    trend: 'declining',
+                    explanation: 'Currently showing decreased volatility expectations, suggesting market complacency. Historically, extremely low VIX readings can precede sudden market corrections.',
+                    bullishStocks: ['Technology stocks', 'Growth companies', 'High-beta stocks'],
+                    bearishStocks: ['Defensive stocks', 'Utilities', 'Consumer staples'],
+                    reasoning: 'Low volatility periods typically favor risk-on assets and growth stocks, while defensive plays become less attractive.'
+                }
+            };
+            
+            const data = indicatorData[indicatorId] || indicatorData['vix-fear'];
+            
+            document.getElementById('indicatorDetailTitle').textContent = data.name;
+            document.getElementById('indicatorDefinition').textContent = data.definition;
+            document.getElementById('indicatorExplanation').textContent = data.explanation;
+            document.getElementById('indicatorReasoning').textContent = data.reasoning;
+            
+            // Update trend icon
+            const trendIcon = document.getElementById('indicatorTrendIcon');
+            if (data.trend === 'declining') {
+                trendIcon.className = 'fas fa-arrow-down text-red-400 text-xl';
+            } else {
+                trendIcon.className = 'fas fa-arrow-up text-green-400 text-xl';
+            }
+            
+            // Update stock lists
+            const bullishList = document.getElementById('bullishStocks');
+            const bearishList = document.getElementById('bearishStocks');
+            
+            bullishList.innerHTML = data.bullishStocks.map(stock => 
+                `<li class="text-warm-white/60 text-sm font-light">• ${stock}</li>`
+            ).join('');
+            
+            bearishList.innerHTML = data.bearishStocks.map(stock => 
+                `<li class="text-warm-white/60 text-sm font-light">• ${stock}</li>`
+            ).join('');
+        }
+        
+        function showMetricDetail(metricId) {
+            // TODO: Load specific metric data based on ID
+            showPage('metricDetail');
+            
+            // For demo purposes, using underwear index data
+            const metricData = {
+                'underwear-index': {
+                    name: "Men's Underwear Index",
+                    definition: 'The Men\'s Underwear Index tracks underwear sales as an economic indicator. The theory suggests that underwear purchases are delayed during economic hardship since they\'re not visible to others.',
+                    trend: 'rising',
+                    explanation: 'Recent uptick in sales suggests improving consumer confidence and discretionary spending. When people feel financially secure, they replace basic necessities.',
+                    bullishStocks: ['Consumer discretionary', 'Retail chains', 'Apparel manufacturers'],
+                    bearishStocks: ['Discount retailers', 'Dollar stores', 'Thrift chains'],
+                    reasoning: 'Rising underwear sales historically correlate with broader consumer spending increases, benefiting discretionary retail while reducing demand for value alternatives.'
+                }
+            };
+            
+            const data = metricData[metricId] || metricData['underwear-index'];
+            
+            document.getElementById('metricDetailTitle').textContent = data.name;
+            document.getElementById('metricDefinition').textContent = data.definition;
+            document.getElementById('metricExplanation').textContent = data.explanation;
+            document.getElementById('metricReasoning').textContent = data.reasoning;
+            
+            // Update trend icon
+            const trendIcon = document.getElementById('metricTrendIcon');
+            if (data.trend === 'rising') {
+                trendIcon.className = 'fas fa-arrow-up text-green-400 text-xl';
+            } else {
+                trendIcon.className = 'fas fa-arrow-down text-red-400 text-xl';
+            }
+            
+            // Update stock lists
+            const bullishList = document.getElementById('metricBullishStocks');
+            const bearishList = document.getElementById('metricBearishStocks');
+            
+            bullishList.innerHTML = data.bullishStocks.map(stock => 
+                `<li class="text-warm-white/60 text-sm font-light">• ${stock}</li>`
+            ).join('');
+            
+            bearishList.innerHTML = data.bearishStocks.map(stock => 
+                `<li class="text-warm-white/60 text-sm font-light">• ${stock}</li>`
+            ).join('');
+        }
+
+        // Chart period functions
+        function setChartPeriod(period) {
+            document.querySelectorAll('.chart-period-btn').forEach(btn => {
+                btn.className = 'chart-period-btn px-3 py-1 text-sm rounded transition-colors duration-300 text-warm-white/60 hover:text-teal';
+            });
+            
+            event.target.className = 'chart-period-btn px-3 py-1 text-sm rounded transition-colors duration-300 bg-teal/20 text-teal border border-teal/50';
+            
+            // TODO: Update chart data based on period
+            console.log('Chart period set to:', period);
+        }
+        
+        function setMetricChartPeriod(period) {
+            document.querySelectorAll('.metric-chart-period-btn').forEach(btn => {
+                btn.className = 'metric-chart-period-btn px-3 py-1 text-sm rounded transition-colors duration-300 text-warm-white/60 hover:text-teal';
+            });
+            
+            event.target.className = 'metric-chart-period-btn px-3 py-1 text-sm rounded transition-colors duration-300 bg-teal/20 text-teal border border-teal/50';
+            
+            // TODO: Update chart data based on period
+            console.log('Metric chart period set to:', period);
+        }
+
+        // Stock analysis functions
+        function analyzeStock(event) {
+            event.preventDefault();
+            const symbol = document.getElementById('stockSymbol').value.trim().toUpperCase();
+            
+            if (!symbol) return;
+            
+            const button = document.getElementById('analyzeButtonText');
+            const resultDiv = document.getElementById('stockAnalysisResult');
+            
+            // Show loading state
+            button.textContent = 'Analyzing...';
+            isLoading = true;
+            
+            // Show loading spinner
+            resultDiv.innerHTML = `
+                <div class="text-center py-8">
+                    <div class="spinner mx-auto mb-4"></div>
+                    <p class="text-warm-white/60 text-sm">
+                        Analyzing correlation with this indicator...
+                    </p>
+                </div>
+            `;
+            resultDiv.classList.remove('hidden');
+            
+            // Simulate API call
+            setTimeout(() => {
+                const mockResult = generateMockStockResult(symbol);
+                displayStockResult(mockResult, resultDiv);
+                button.textContent = 'Analyze Stock';
+                isLoading = false;
+            }, 1500);
+        }
+        
+        function analyzeMetricStock(event) {
+            event.preventDefault();
+            const symbol = document.getElementById('metricStockSymbol').value.trim().toUpperCase();
+            
+            if (!symbol) return;
+            
+            const button = document.getElementById('metricAnalyzeButtonText');
+            const resultDiv = document.getElementById('metricStockAnalysisResult');
+            
+            // Show loading state
+            button.textContent = 'Analyzing...';
+            isLoading = true;
+            
+            // Show loading spinner
+            resultDiv.innerHTML = `
+                <div class="text-center py-8">
+                    <div class="spinner mx-auto mb-4"></div>
+                    <p class="text-warm-white/60 text-sm">
+                        Analyzing correlation with this metric...
+                    </p>
+                </div>
+            `;
+            resultDiv.classList.remove('hidden');
+            
+            // Simulate API call
+            setTimeout(() => {
+                const mockResult = generateMockStockResult(symbol);
+                displayStockResult(mockResult, resultDiv);
+                button.textContent = 'Analyze Stock';
+                isLoading = false;
+            }, 1500);
+        }
+        
+        function generateMockStockResult(symbol) {
+            const mockResults = {
+                'AAPL': {
+                    symbol: 'AAPL',
+                    name: 'Apple Inc.',
+                    correlation: 0.73,
+                    recommendation: 'buy',
+                    confidence: 87
+                },
+                'TSLA': {
+                    symbol: 'TSLA',
+                    name: 'Tesla Inc.',
+                    correlation: -0.42,
+                    recommendation: 'sell',
+                    confidence: 64
+                },
+                'GOOGL': {
+                    symbol: 'GOOGL',
+                    name: 'Alphabet Inc.',
+                    correlation: 0.61,
+                    recommendation: 'buy',
+                    confidence: 79
+                }
+            };
+            
+            return mockResults[symbol] || {
+                symbol: symbol,
+                name: `${symbol} Corp.`,
+                correlation: Math.random() * 2 - 1, // Random correlation between -1 and 1
+                recommendation: Math.random() > 0.5 ? 'buy' : 'sell',
+                confidence: Math.floor(Math.random() * 40) + 60 // 60-100%
+            };
+        }
+        
+        function displayStockResult(result, container) {
+            const correlationColor = result.correlation > 0 ? 'text-green-400' : 'text-red-400';
+            const recommendationColor = result.recommendation === 'buy' ? 'text-green-400' : 
+                                       result.recommendation === 'sell' ? 'text-red-400' : 'text-yellow-400';
+            const recommendationIcon = result.recommendation === 'buy' ? 'fa-arrow-up' : 
+                                      result.recommendation === 'sell' ? 'fa-arrow-down' : 'fa-exclamation-triangle';
+            
+            let correlationDescription;
+            if (result.correlation > 0.5) {
+                correlationDescription = `Strong positive correlation suggests ${result.symbol} tends to move in the same direction as this indicator.`;
+            } else if (result.correlation < -0.5) {
+                correlationDescription = `Strong negative correlation suggests ${result.symbol} tends to move opposite to this indicator.`;
+            } else {
+                correlationDescription = `Weak correlation suggests ${result.symbol} has limited relationship with this indicator.`;
+            }
+            
+            container.innerHTML = `
+                <div class="glass rounded-lg p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-light text-warm-white">${result.symbol}</h3>
+                            <p class="text-sm text-warm-white/60">${result.name}</p>
+                        </div>
+                        <div class="flex items-center space-x-2 ${recommendationColor}">
+                            <i class="fas ${recommendationIcon}"></i>
+                            <span class="text-lg font-light capitalize">${result.recommendation}</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center">
+                            <p class="text-warm-white/60 text-xs mb-1">Correlation</p>
+                            <p class="text-2xl font-light ${correlationColor}">
+                                ${result.correlation > 0 ? '+' : ''}${result.correlation.toFixed(2)}
+                            </p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-warm-white/60 text-xs mb-1">Confidence</p>
+                            <p class="text-2xl font-light text-teal">
+                                ${result.confidence}%
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-teal/10">
+                        <p class="text-warm-white/60 text-sm leading-relaxed">
+                            ${correlationDescription}
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Offerings rotation (for homepage)
+        function rotateOfferings() {
+            if (currentPage !== 'home') return;
+            
+            currentOfferingIndex = (currentOfferingIndex + 1) % offerings.length;
+            const offering = offerings[currentOfferingIndex];
+            
+            const contentDiv = document.getElementById('offeringContent');
+            contentDiv.style.opacity = '0';
+            
+            setTimeout(() => {
+                contentDiv.innerHTML = `
+                    <h2 class="text-4xl md:text-6xl font-light tracking-wide mb-8">
+                        ${offering.title}
+                    </h2>
+                    <p class="text-lg md:text-xl font-light leading-relaxed text-warm-white/80 max-w-3xl mx-auto">
+                        ${offering.description}
+                    </p>
+                `;
+                contentDiv.style.opacity = '1';
+            }, 300);
+            
+            // Update progress indicators
+            const indicators = document.querySelectorAll('.progress-indicator');
+            indicators.forEach((indicator, index) => {
+                if (index <= currentOfferingIndex) {
+                    indicator.className = 'progress-indicator h-1 bg-teal w-12 rounded-full';
+                } else {
+                    indicator.className = 'progress-indicator h-1 bg-teal/20 w-6 rounded-full';
+                }
+            });
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up scroll-based animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in-up');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all elements with fade-in-up class
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Start offerings rotation
+            setInterval(rotateOfferings, 8000);
+            
+            // Initialize charts (placeholder)
+            // TODO: Initialize Chart.js charts for indicator and metric data visualization
+            console.log('Charts would be initialized here with real financial data');
+        });
+
+        // Close modal when clicking outside
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('signUpModal');
+            if (event.target === modal) {
+                closeSignUpModal();
+            }
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('mobileMenu');
+            const menuButton = event.target.closest('.md\\:hidden');
+            
+            if (!menu.contains(event.target) && !menuButton && menu.classList.contains('open')) {
+                closeMobileMenu();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeSignUpModal();
+                closeMobileMenu();
+            }
+        });
+    </script>
+</body>
+</html>
