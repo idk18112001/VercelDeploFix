@@ -116,13 +116,7 @@ export default function Home() {
             <div className="h-1 bg-teal/20 w-6 rounded-full"></div>
           </div>
 
-          <motion.div
-            className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-teal/60 text-sm font-light"
-            animate={{ y: [-10, 0, -10] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          >
-            Scroll to continue
-          </motion.div>
+          
         </div>
       </section>
 
