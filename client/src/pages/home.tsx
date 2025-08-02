@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SignUpModal from "@/components/SignUpModal";
 
 export default function Home() {
   const [isSignUpModalOpen, setIsSignUpModalOpen] = useState(false);
+  const [currentOfferingIndex, setCurrentOfferingIndex] = useState(0);
+  const { scrollY } = useScroll();
 
   const offerings = [
     {
@@ -22,6 +24,23 @@ export default function Home() {
       description: "Smart risk isn't about gambling—it's about having better information. LucidQuant gives you the conviction to act on opportunities that appear risky to others. Make calculated moves with uncommon insight."
     }
   ];
+
+  // Handle scroll-based offering switching
+  useEffect(() => {
+    const unsubscribe = scrollY.on("change", (latest) => {
+      const windowHeight = window.innerHeight;
+      const offeringSectionStart = windowHeight; // After hero section
+      const offeringSectionEnd = windowHeight * 4; // 3 sections worth
+      
+      if (latest >= offeringSectionStart && latest <= offeringSectionEnd) {
+        const progress = (latest - offeringSectionStart) / (offeringSectionEnd - offeringSectionStart);
+        const newIndex = Math.min(Math.floor(progress * 3), 2);
+        setCurrentOfferingIndex(newIndex);
+      }
+    });
+
+    return () => unsubscribe();
+  }, [scrollY]);
 
   return (
     <div className="min-h-screen">
@@ -91,34 +110,39 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* Offerings Section */}
-      <section className="min-h-screen flex items-center justify-center px-6 relative">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="space-y-8"
-          >
-            <h2 className="text-4xl md:text-6xl font-light tracking-wide mb-8">
-              {offerings[0].title}
-            </h2>
-            <p className="text-lg md:text-xl font-light leading-relaxed text-warm-white/80 max-w-3xl mx-auto">
-              {offerings[0].description}
-            </p>
-          </motion.div>
+      {/* Offerings Sections - Three full-screen sections */}
+      {offerings.map((offering, index) => (
+        <section key={index} className="min-h-screen flex items-center justify-center px-6 relative">
+          <div className="max-w-4xl mx-auto text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="space-y-8"
+            >
+              <h2 className="text-4xl md:text-6xl font-light tracking-wide mb-8">
+                {offering.title}
+              </h2>
+              <p className="text-lg md:text-xl font-light leading-relaxed text-warm-white/80 max-w-3xl mx-auto">
+                {offering.description}
+              </p>
+            </motion.div>
 
-          {/* Progress Indicators */}
-          <div className="flex justify-center space-x-3 mt-16">
-            <div className="h-1 bg-teal w-12 rounded-full"></div>
-            <div className="h-1 bg-teal/20 w-6 rounded-full"></div>
-            <div className="h-1 bg-teal/20 w-6 rounded-full"></div>
+            {/* Progress Indicators */}
+            <div className="flex justify-center space-x-3 mt-16">
+              {offerings.map((_, i) => (
+                <div 
+                  key={i}
+                  className={`h-1 rounded-full transition-all duration-500 ${
+                    i === index ? 'bg-teal w-12' : 'bg-teal/20 w-6'
+                  }`}
+                />
+              ))}
+            </div>
           </div>
-
-          
-        </div>
-      </section>
+        </section>
+      ))}
 
       {/* Sign Up Section */}
       <section className="min-h-screen flex items-center justify-center px-6">
